@@ -1,115 +1,52 @@
-# Implementation Plan
-## Phase 1: Reverse-Engineering, De-Signing & Baseline Setup
+# Implementation Plan: Comprehensive Rebranding from UnTrap to PureTube
 
-> **Execution Rule for AI Agent**: Execute phases strictly in order. Do not skip verification steps. Do not alter core extension features or business logic. Stop after Phase 5 and await user patching instructions.
+## Overview & Scope of Rebranding
 
----
-
-### Phase 0: Workspace Snapshot & Inventory
-**Objective**: Establish a safe rollback point and catalog all files.
-
-
+To fully rebrand **UnTrap for YouTube** to **PureTube**, we must update user-visible branding, HTML titles, UI headers, i18n locales, product configuration, and documentation, while carefully **preserving internal code identifiers, storage keys (`untrap_*`), and bundle identifiers (`product: "untrap"`, storage namespaces)** to ensure 100% functional continuity with existing user storage and MV3 extension mechanics.
 
 ---
 
-### Phase 1: Manifest & Root-Level Entry Analysis
-**Objective**: Understand how Firefox boots and wires the extension.
+## 1. Inventory of Files & Strings to Update
 
-1. **Inspect `manifest.json`**:
-   - Record `manifest_version`, `name`, `version`, `permissions`, `optional_permissions`, `content_security_policy`, and `web_accessible_resources`.
-   - Map all entry points:
-     - Background (`background.html` / scripts / service worker)
-     - UI (`popup.html`, `app.html`, `options_ui`, `sidebar_action`)
-     - Content scripts (`matches`, `js`, `css`, `run_at`, `all_frames`)
-   - Identify signing/distribution fields: `browser_specific_settings` (or `applications`), `update_url`, `key`, etc.
-2. **Inspect Root Files**:
-   - Read `background.html`, `popup.html`, and `app.html` to trace script/style loading order.
-   - Read `privacy-policy-script-loader.js` and determine where/how it is loaded or referenced.
-   - Read `store-package.json` to determine its purpose (build info, AMO metadata, or runtime config).
+### A. Manifest & Core Config
+1. **`manifest.json`**:
+   - `__MSG_extension_name__` / default name (`"PureTube for YouTube"` or `"PureTube"`).
+   - `__MSG_extension_description__`.
+2. **`shared/product/productConfig.js`**:
+   - `name: "PureTube for YouTube"`.
+   - Keep `id: "untrap"` and `storagePrefix: "untrap"` (ensures stored user settings in `browser.storage.local` remain readable without data migration breakage).
 
----
+### B. HTML & UI Entry Points
+1. **`app.html`**: `<title>PureTube</title>`
+2. **`popup.html`** / **`background.html`** / **`background/runtime-reset.html`**: Titles & tooltips.
+3. **`iframes/privacy-policy.html`**: `<title>Privacy Notice - PureTube for YouTube</title>`
+4. **`iframes/session-gate-v2.html`**: `<title>PureTube Session</title>`
+5. **`popup/recovery/index.html`**: `<title>PureTube recovery</title>`, heading `PureTube recovery`.
+6. **`popup/application/appMode.js`**: Brand title text (`PureTube`).
+7. **`popup/constants/layout-templates.js`**: Header drawer title (`PureTube`).
+8. **`popup/screens/more/more.js`**: `PureTube ${version}` string.
+9. **`popup/iframes/sessionGateV2/interventionShared.js`**: `alt="PureTube"`.
 
-### Phase 2: De-Signing & Stripping Store Artifacts
-**Objective**: Convert the signed `.xpi` extraction into a clean, unsigned development add-on.
+### C. Locales (`_locales/**/*.json`)
+1. Update `extension_name` and `extension_description` across all 60+ language folders in `_locales/*/messages.json` to **PureTube for YouTube**.
 
-1. **Remove Cryptographic Signatures**:
-   - Delete the entire `META-INF/` directory.
-   - Verify no other `.sf`, `.rsa`, `.mf`, or `.sig` signature files exist anywhere in the tree.
-2. **Evaluate & Clean Store Metadata**:
-   - Search the entire codebase for references to `store-package.json`.
-   - If zero runtime references exist, delete `store-package.json` and log its contents/removal in `CLEANUP_REPORT.md`. If referenced, keep it and document how it is used.
-3. **Sanitize `manifest.json` & Check for Hardcoded Locks**:
-   - Search the codebase for `runtime.id`, the exact Gecko ID string found in `manifest.json`, `amo`, `addons.mozilla.org`, or `update_url`.
-   - Remove `update_url` from `manifest.json` if present (prevents auto-update hijacking during local testing).
-   - For `browser_specific_settings.gecko.id` / `applications.gecko.id`:
-     - If nothing in the code relies on a fixed ID, keep a clean dev-friendly note (or retain it for `storage` / IndexedDB / temporary add-on compatibility, while documenting how to change it if deploying a fork).
-     - Never remove it silently if APIs like `storage.sync`, `identity`, or `nativeMessaging` depend on it—document this explicitly in `CLEANUP_REPORT.md`.
-   - Check if `privacy-policy-script-loader.js` contains telemetry/store-specific hooks or is required by the extension's UI/consent flow. Do **not** delete it if referenced; document its exact behavior instead.
-4. **Commit De-Signing Step**:
-   - Validate `manifest.json` is valid JSON.
-   - Commit changes with message: `chore: strip META-INF signatures and store artifacts`.
+### D. Documentation & Implementation Reports
+1. **`ARCHITECTURE.md`**, **`PRD.md`**, **`IMPLEMENTATION_REPORT.md`**, **`IMPLEMENTATION_REPORT_6.md`**, etc.
+   - Update references from UnTrap to PureTube.
 
 ---
 
-### Phase 3: Readability & Safe Formatting (Conditional)
-**Objective**: Ensure code is easy to read, search, and patch in the next phase.
-
-1. **Assess Minification**:
-   - If JS/CSS files in `background/`, `content/`, `popup/`, `iframes/`, `shared/`, or root are minified:
-     - Format them cleanly (e.g., via Prettier or standard JS beautifier) **without modifying AST logic, variable bindings, or string literals**.
-     - Check whether source maps (`.map`) exist or if Webpack module boundaries (`__webpack_require__`) are present; note this in `ARCHITECTURE.md`.
-   - If files are already readable, skip reformatting to preserve clean diffs.
-2. **Commit Formatting Step (if performed)**:
-   - Commit separately with message: `style: format minified extension source files for readability`.
+## 2. What NOT to Change (Preserving Core Functionality)
+- **Storage Keys**: `untrap_options_state`, `untrap_runtime_snapshot`, `untrap_not_syncing_state`, etc. (changing storage keys would wipe all user settings and session timers).
+- **Internal IDs & Schema Registries**: `product: "untrap"` inside `shared/options/bundle/core.json` and release metadata (used by Options V3 runtime schema validation).
+- **Message Action Names / DOM Custom Events**: `untrapLoadOptionalContentFeature`, `untrapSessionV2*`, etc.
 
 ---
 
-### Phase 4: Deep-Dive Reverse-Engineering & Documentation
-**Objective**: Fully map how the extension works and how files communicate.
+## 3. Step-by-Step Implementation Steps
 
-1. **Component-by-Component Analysis**:
-   - **`background/` & `background.html`**: Map initialization sequence, event listeners (`onInstalled`, `tabs`, `webRequest`, `alarms`, `contextMenus`), internal state, and API handlers.
-   - **`content/`**: Map target websites, DOM observers/injections, UI overlays, iframe creation, and message bridges.
-   - **`iframes/`**: Trace how iframes are injected (via `web_accessible_resources` or `src`), what UI they render, and how they talk to parent content scripts or background scripts.
-   - **`popup/` & `popup.html`**: Map UI actions, data fetching from background/storage, and user settings controls.
-   - **`app.html`**: Determine how it is opened (`tabs.create`, `runtime.openOptionsPage`, etc.) and its full role.
-   - **`shared/`**: Catalog shared constants, utilities, message types, and storage wrappers.
-   - **`_locales/`**: Summarize supported languages and key naming conventions.
-2. **Inter-File Communication & Data Flow Tracing**:
-   - Grep and trace all occurrences of:
-     - `sendMessage`, `onMessage`, `connect`, `onConnect`
-     - `postMessage`, `addEventListener('message'`
-     - `CustomEvent`, `dispatchEvent`
-     - `storage.local`, `storage.sync`, `storage.onChanged`, `localStorage`, `sessionStorage`
-     - `fetch`, `XMLHttpRequest`, `WebSocket`
-   - Build a **Message Catalog Table** (`Action/Event Name` | `Sender File` | `Receiver File` | `Channel` | `Payload/Response Summary`).
-3. **Generate Documentation**:
-   - Write `ARCHITECTURE.md` at the workspace root containing:
-     - High-level overview of what the extension does.
-     - Annotated directory/file map.
-     - Mermaid architecture & message-flow diagram (`flowchart` or `sequenceDiagram`).
-     - Message Catalog Table.
-     - Storage & State Schema.
-     - External network calls & third-party dependencies.
-     - Notable constraints for future patching (e.g., CSP limits, bundled files, framework used like React/Vue/Vanilla JS).
-   - Write `CLEANUP_REPORT.md` summarizing everything stripped/audited in Phase 2, any hardcoded IDs/tamper checks found, and verification steps.
-4. **Commit Documentation**:
-   - Commit with message: `docs: add reverse-engineered architecture and cleanup report`.
-
----
-
-### Phase 5: Verification & Handoff
-**Objective**: Confirm the extension is clean, intact, and ready for user-directed patching.
-
-1. **Integrity Checks**:
-   - Verify `manifest.json` is valid JSON and all paths referenced in `manifest.json` (`scripts`, `css`, `html`, `icons`, `web_accessible_resources`, `default_locale`) exist on disk.
-   - Verify `META-INF/` is completely absent.
-   - Verify no syntax errors were introduced during formatting (e.g., quick JS syntax parse check using `node --check` where applicable).
-2. **Manual Load Verification Instructions**:
-   - Present a concise summary to the user including:
-     - Confirmation of what was stripped.
-     - High-level summary of how the extension works.
-     - Instructions to test-load the clean baseline in Firefox (`about:debugging#/runtime/this-firefox` -> *Load Temporary Add-on* -> select `manifest.json`).
-     - Any important caveats discovered (e.g., minified Webpack bundles or hardcoded extension IDs).
-3. **Stop & Wait**:
-   - Pause execution and ask the user for their specific patching requirements (Phase 2).
+1. **Update `manifest.json` & `shared/product/productConfig.js`**.
+2. **Update HTML Titles & UI Branding Strings** (`app.html`, `background.html`, `runtime-reset.html`, `privacy-policy.html`, `session-gate-v2.html`, `index.html`, `appMode.js`, `layout-templates.js`, `more.js`, `interventionShared.js`, `recovery/copy.js`).
+3. **Batch Update `_locales/*/messages.json`** (`extension_name`).
+4. **Update Documentation (`ARCHITECTURE.md`, `PRD.md`, Markdown reports)**.
+5. **Verify Syntax & Runtime Integrity**: Run `--check` on all updated modules and execute headless test suite.

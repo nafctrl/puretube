@@ -140,6 +140,12 @@ export const htmlTemplates = {
         </div>
 
         <div class="homeRecommended">
+          <button
+            type="button"
+            class="ut-button recommendedApplyButton"
+            data-variant="primary"
+            id="recommendedApplyButton"
+          ></button>
           <!-- Section Groups -->
           <div class="optimizeOptionsContainer"></div>
 

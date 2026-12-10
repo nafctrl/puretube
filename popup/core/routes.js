@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createMoreScreen } from "../screens/more/more.js";
@@ -16,7 +16,6 @@ import { createContentFilterScreen } from "../screens/contentFilter/contentFilte
 import { createVerificationScreen } from "../screens/verification/verification.js";
 import { createImportExportScreen } from "../screens/importExport/importExport.js";
 import { createOptionsScreen } from "../screens/options/options.js";
-import { createPlusPromoScreen } from "../screens/plusPromo/plusPromoScreen.js";
 import { createShortcutsScreen } from "../screens/shortcuts/shortcuts.js";
 import { createMainScreen } from "../screens/main/main.js";
 import { createOpeningTimerWaitScreen } from "../screens/openingTimerWait/openingTimerWait.js";
@@ -51,7 +50,6 @@ export const routes = Object.freeze({
   contentFilterScreen: createContentFilterScreen,
   importExportScreen: createImportExportScreen,
   optionsScreen: createOptionsScreen,
-  plusPromoScreen: createPlusPromoScreen,
   shortcutsScreen: createShortcutsScreen,
   mainScreen: createMainScreen,
   openingTimerWaitScreen: createOpeningTimerWaitScreen,

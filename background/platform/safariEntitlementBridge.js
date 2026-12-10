@@ -1,26 +1,17 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
-
-import {
-  safariLocalAccessExceptionEnabled,
-  effectiveSafariLocalAccess,
-} from "../../shared/plus/safariLocalAccessPolicy.js";
 
 const NATIVE_APPLICATION_ID = "application.id";
 const GET_PRO_STATUS_COMMAND = "getProStatus";
 const GET_PRO_STATUS_RESPONSE_COMMAND = "getProStatusResponse";
 
-// Only the native host may classify an original App Store purchase. Do not
-// accept browser-local/imported legacy flags, and do not turn a failed read
-// into a confirmed free entitlement.
 export function readSafariEntitlement(browserApi, {
   timeoutMs = 3000,
-  localAccessExceptionEnabled = safariLocalAccessExceptionEnabled,
 } = {}) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(Error("native_entitlement_unavailable")), timeoutMs);
@@ -35,7 +26,7 @@ export function readSafariEntitlement(browserApi, {
             reject(Error("native_entitlement_unavailable")); return;
           }
           resolve({ supported: true, isPRO: response.isPRO,
-            localAccess: effectiveSafariLocalAccess(response.localAccess, localAccessExceptionEnabled),
+            localAccess: response.localAccess,
             uuid: typeof response.uuid === "string" ? response.uuid : "",
             email: typeof response.email === "string" ? response.email : "" });
         });

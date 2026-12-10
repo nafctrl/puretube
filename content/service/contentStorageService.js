@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 // COMPATIBILITY LAYER ONLY
@@ -59,9 +59,6 @@ function _readLocalStorage(keys) {
 async function _sendStorageMutation(command) {
   const response = await browser.runtime.sendMessage(command);
   if (response?.ok !== true) {
-    if (["plus_required", "native_entitlement_unavailable"].includes(response?.error)) {
-      globalThis.UnTrapPlusPromo?.show(response);
-    }
     const error = new Error(response?.error ?? "storage_mutation_failed");
     error.code = response?.error ?? "storage_mutation_failed";
     error.details = response;

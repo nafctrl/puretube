@@ -1,13 +1,12 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import "../../shared/options/managedOptionsRenderer.js";
-import { appendPlusOptionMarker } from "./plusOptionMarker.js";
 
 const presentation = Object.freeze({
   categoryAttribute: "data-category-id",
@@ -32,11 +31,6 @@ export function renderManagedOptions(options) {
     ...options,
     presentation,
     onCategory(section, category) {
-      const bindings = new Map(options.catalog.bindings.map(binding => [binding.id, binding]));
-      for (const row of section.querySelectorAll("[data-options-domain-binding]")) {
-        const binding = bindings.get(row.dataset.optionsDomainBinding);
-        appendPlusOptionMarker(row.querySelector(".ut-option-row__label"), binding?.storage?.path?.[0]);
-      }
       options.onCategory?.(section, category);
     },
     getUpdateFailureMessage: () => globalThis.UnTrapUiCopy.get("options.updateFailed"),

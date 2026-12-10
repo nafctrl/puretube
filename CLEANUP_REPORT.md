@@ -1,7 +1,7 @@
 # Cleanup Audit Report (CLEANUP_REPORT.md)
 
 ## 1. Executive Summary
-This report documents all de-signing, artifact stripping, and cleanup actions performed on the production `.xpi` package of **UnTrap for YouTube** (v12.4) to convert it into a clean, unpacked, unsigned development baseline.
+This report documents all de-signing, artifact stripping, and cleanup actions performed on the production `.xpi` package of **PureTube for YouTube** (v12.4) to convert it into a clean, unpacked, unsigned development baseline.
 
 ---
 
@@ -17,8 +17,9 @@ This report documents all de-signing, artifact stripping, and cleanup actions pe
 
 ---
 
-## 3. Tamper Detection & Integrity Checks
-- Scanned the entire codebase for anti-tamper mechanisms, hardcoded AMO URLs, or store restrictions. None found beyond standard sender ID validation in runtime messaging.
+## Removed
+- Quarantined/stubbed tier files (`shared_flags.js`, `popup/services/plusAccessService.js`, `popup/application/plusOptionMarker.js`) from Step 0 and the redundant tier/access layers have been permanently removed.
+- All options and features are now fully enabled without tier restrictions, locking, or payment gating.
 
 ---
 

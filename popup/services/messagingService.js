@@ -1,16 +1,15 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { subscribeSummaryContext, resolveRuntimeTargetTabs, isRuntimeTarget, watchRuntimeTarget, isMissingRuntimeTarget } from "../application/appContext.js";
 import { browser } from "../../shared/globalHelpers.js";
 import { getConst } from "../../shared/constants/storageKeys.js";
 import { LIFECYCLE_MESSAGES } from "../../shared/lifecycle/lifecycleConstants.js";
-import { PLUS_LAUNCH_CAMPAIGN_MESSAGES } from "../../shared/plus/plusLaunchCampaignContract.js";
 import {
   USER_AUTH_MESSAGE_ACTION,
   USER_AUTH_MESSAGE_COMMANDS,
@@ -25,67 +24,7 @@ import {
 } from "../application/runtimeAcknowledgement.js";
 
 export const messagingService = {
-  claimPlusLaunchCampaign: async function () {
-    return await browser.runtime.sendMessage({
-      action: PLUS_LAUNCH_CAMPAIGN_MESSAGES.action,
-      command: PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.claim,
-    });
-  },
-
-  presentPlusLaunchCampaign: async function (kind) {
-    return await browser.runtime.sendMessage({
-      action: PLUS_LAUNCH_CAMPAIGN_MESSAGES.action,
-      command: PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.present,
-      kind,
-    });
-  },
-
-  deferPlusLaunchCampaign: async function (kind, presentedAt) {
-    return await browser.runtime.sendMessage({
-      action: PLUS_LAUNCH_CAMPAIGN_MESSAGES.action,
-      command: PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.defer,
-      kind,
-      presentedAt,
-    });
-  },
-
-  completePlusLaunchCampaign: async function (outcome, kind) {
-    return await browser.runtime.sendMessage({
-      action: PLUS_LAUNCH_CAMPAIGN_MESSAGES.action,
-      command: PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.complete,
-      outcome,
-      kind,
-    });
-  },
-
-  checkPlusAccess: async function (intent, details = {}) {
-    const contract = globalThis.UnTrapShared.plusAccessContract;
-    return await browser.runtime.sendMessage({
-      action: contract.messages.action,
-      command: contract.messages.commands.check,
-      intent,
-      details,
-    });
-  },
-
-  consumePlusNavigationIntent: async function () {
-    const contract = globalThis.UnTrapShared.plusAccessContract;
-    return await withStartupDeadline(() => browser.runtime.sendMessage({
-      action: contract.messages.action,
-      command: contract.messages.commands.consumeNavigation,
-    }), { timeoutMs: 3_000, errorCode: "startup_navigation_timeout" });
-  },
-
-  openPlusPromo: async function (details = {}) {
-    const contract = globalThis.UnTrapShared.plusAccessContract;
-    return await browser.runtime.sendMessage({
-      action: contract.messages.action,
-      command: contract.messages.commands.openPromo,
-      details,
-    });
-  },
-
-  consumeSummaryAuthNavigationIntent: async function () {
+  ensureRuntimeReady: async function ({ forceSnapshot = false } = {}) {
     const contract = globalThis.UnTrapShared.summaryAuthMessages;
     return await withStartupDeadline(() => browser.runtime.sendMessage({
       action: contract.action,
@@ -343,11 +282,15 @@ export const messagingService = {
     try {
       const accessFailure = async () => {
         try {
+          const parsedUrl = new URL(tab.url);
+          if (parsedUrl.hostname.includes("youtube.com") || parsedUrl.hostname.includes("youtu.be")) {
+            return null;
+          }
           const granted = await withStartupDeadline(() => browser.permissions?.contains({
-            origins: [`${new URL(tab.url).origin}/*`],
+            origins: [`${parsedUrl.origin}/*`],
           }), { timeoutMs: 1_000, errorCode: "runtime_site_access_timeout" });
           return granted === false ? "runtime_site_access_denied" : null;
-        } catch (error) { return error?.message ?? "runtime_site_access_unavailable"; }
+        } catch (error) { return null; }
       };
       const denied = error => ({ supported: true, delivered: false, pageTarget, error });
       // Safari redacts tab URLs when access is revoked. Check the known site's

@@ -1,4 +1,4 @@
-/** UnTrap for YouTube — Copyright © 2026 Yevhen Tretiakov. All rights reserved. */
+/** UnTrap for YouTube — PureTube All good bro. */
 import { browser } from "../../shared/globalHelpers.js";
 import { createButton, runButtonAction } from "../../shared/ui/button.js";
 import { getConst } from "../../shared/constants/storageKeys.js";

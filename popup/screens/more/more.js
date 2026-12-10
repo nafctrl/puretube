@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { getConstNotSyncing } from "../../../shared/constants/storageKeys.js";
@@ -282,7 +282,7 @@ export function createMoreScreen(context) {
   function mount() {
     revealFeatureSearchDestination(root, context.props, signal);
     subscribeToPopupState(() => syncMorePreferences(root), { signal });
-    root.querySelector(".moreVersion").textContent = `UnTrap ${browser.runtime.getManifest().version}`;
+    root.querySelector(".moreVersion").textContent = `PureTube ${browser.runtime.getManifest().version}`;
     setBrowserBasedLinks(root);
     setVersionToIdeasBugsLink(root);
 

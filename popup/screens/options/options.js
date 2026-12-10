@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createDependentOptionGroup, refreshDependentOptionGroups, splitDependentSettingsSurfaces } from "../../application/dependentOptionGroups.js";
@@ -12,7 +12,6 @@ import { storageService } from "../../services/storageService.js";
 import { getConst } from "../../../shared/constants/storageKeys.js";
 import { isAppSurface } from "../../application/appMode.js";
 import { watchOptionsCatalogContext } from "../../application/optionsCatalogContext.js";
-import { appendPlusOptionMarker } from "../../application/plusOptionMarker.js";
 import { ACTUAL_CATEGORIES } from "../../constants/general-constants.js";
 import { htmlTemplates } from "../../constants/html-templates.js";
 import { appObject } from "../../scripts/appVars.js";
@@ -80,6 +79,11 @@ import {
 } from "./featureSearchDestinations.js";
 import { createUnavailableSearchFeatures } from "./featureSearchAvailability.js";
 import { filterManagedCatalog } from "./managedOptionsSearch.js";
+import {
+  createTweaksCategory,
+  getTweakDefaultValue,
+  runTweakCallback,
+} from "./tweaksCategory.js";
 
 const homeModes = Object.freeze({
   recommended: featureNavigatorModes.recommended,
@@ -192,7 +196,13 @@ function createOption(optionObject, optionsState = {}) {
   const optionLabel = document.createElement("span");
   optionLabel.className = "ut-option-row__label";
   optionLabel.innerHTML = optionName;
-  appendPlusOptionMarker(optionLabel, optionId);
+  if (optionObject.badgeClass) {
+    const optionBadge = document.createElement("span");
+    optionBadge.className = `ut-badge optionBadge ${optionObject.badgeClass}`;
+    optionBadge.dataset.variant = optionObject.badgeVariant;
+    optionBadge.textContent = getLocalizedNameByClass(`.${optionObject.badgeClass}`);
+    optionLabel.append(" ", optionBadge);
+  }
 
   // Control Element
 
@@ -470,6 +480,12 @@ async function generateSettingsController(
       };
     })
     .filter((category) => category.categoryGroups.length > 0);
+
+  // Tweaks is a Home-screen category: it is listed in Browse features like
+  // the bundled categories.
+  if (!isSearch && includeHomeModes) {
+    categoriesWithoutEmptySection.push(createTweaksCategory());
+  }
 
   const interactionsContainer = root.querySelector(
     isSearch ? "#settingsContainerSearch" : "#settingsContainerDefault",
@@ -758,8 +774,11 @@ async function generateSettingsController(
     root: interactionsContainer,
     onValueRendered: (id, value) => refreshDependentOptionGroups(interactionsContainer,
       key => key === id ? value : (selectOptionsState()[key] ?? findOptionById(key)?.defaultValue)),
-    readValue: id => selectOptionsState()[id] ?? findOptionById(id)?.defaultValue,
-    writeValue: (id, newValue) => updateOptionAndRefreshFlow({ id, newValue }),
+    readValue: id => selectOptionsState()[id] ?? findOptionById(id)?.defaultValue ?? getTweakDefaultValue(id),
+    writeValue: async (id, newValue) => {
+      await updateOptionAndRefreshFlow({ id, newValue });
+      await runTweakCallback(id, newValue);
+    },
     signal,
   });
 

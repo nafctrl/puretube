@@ -59,7 +59,7 @@ export function configureAppShell({ root, header, signal }) {
   icon.src = "images/icon-48.png";
   icon.alt = "";
   const brandName = document.createElement("span");
-  brandName.textContent = "UnTrap";
+  brandName.textContent = "PureTube";
   brand.append(icon, brandName);
   sidebar.append(brand);
   const pageHeader = document.createElement("div");
@@ -82,22 +82,13 @@ export function configureAppShell({ root, header, signal }) {
     if (wide.matches) drawer.querySelector(".header-drawer-close")?.click();
     (wide.matches ? sidebar : drawer).append(navigation);
   }
-  const plusDescription = navigation.querySelector(".header-drawer-plus-description");
-  plusDescription.removeAttribute("data-untrap-copy-text");
-  function syncPlus() {
-    plusDescription.textContent = globalThis.UnTrapUiCopy.get(document.documentElement.dataset.plusState === "active" ? "app.plusActive" : "app.plusUnlock");
-  }
-  const plusObserver = new MutationObserver(syncPlus);
-  plusObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-plus-state", "lang"] });
-  signal.addEventListener("abort", () => plusObserver.disconnect(), { once: true });
-  syncPlus();
   resize();
   wide.addEventListener("change", resize, { signal });
   return {
     syncRoute(route) {
       const major = route.startsWith("summary") ? "summaryKeyInsightsScreen" : route === "optionsScreen" ? "mainScreen" : headerUrlMatches[route] ?? route;
       const item = root.querySelector(`.header-drawer-item[data-route="${major}"]`);
-      title.textContent = header.querySelector(".header-screen-title-slot")?.textContent.trim() || item?.textContent.trim() || "UnTrap";
+      title.textContent = header.querySelector(".header-screen-title-slot")?.textContent.trim() || item?.textContent.trim() || "PureTube";
       const subtitleKey = { mainScreen: "app.focusSubtitle", sessionFeaturesScreen: "app.sessionSubtitle", contentFilterScreen: "app.filterSubtitle" }[route];
       subtitle.hidden = !subtitleKey;
       subtitle.textContent = subtitleKey ? globalThis.UnTrapUiCopy.get(subtitleKey) : "";

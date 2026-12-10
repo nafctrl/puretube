@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { getConst } from "../../shared/constants/storageKeys.js";
@@ -51,12 +51,14 @@ export async function handleUserAuthSession() {
 }
 
 async function fillRemoteOptionsFromBundle() {
-  const { catalog, remoteOptionsData } = await loadBundledOptionsProjection();
-
-  await storageService.executeSemantic(
-    storageService.semanticCommands.catalogReplace,
-    remoteOptionsData,
-  );
-
-  await storageMutations.setCurrentSettingsReleaseVersion(catalog.catalogVersion);
+  try {
+    const { catalog, remoteOptionsData } = await loadBundledOptionsProjection();
+    await storageService.executeSemantic(
+      storageService.semanticCommands.catalogReplace,
+      remoteOptionsData,
+    );
+    await storageMutations.setCurrentSettingsReleaseVersion(catalog.catalogVersion);
+  } catch (error) {
+    console.warn("Failed to load remote options from bundle during checkUpdates:", error);
+  }
 }

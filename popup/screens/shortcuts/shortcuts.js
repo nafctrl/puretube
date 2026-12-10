@@ -1,4 +1,4 @@
-/** UnTrap — Copyright © 2026 Yevhen Tretiakov. All rights reserved. */
+/** UnTrap — PureTube All good bro. */
 import { createUiActionHandler } from "../../application/uiAction.js";
 import { configureButton, runButtonAction } from "../../../shared/ui/button.js";
 import { getConst } from "../../../shared/constants/storageKeys.js";

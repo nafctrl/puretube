@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createButton, configureButton, runButtonAction } from "../../../shared/ui/button.js";
@@ -16,10 +16,6 @@ import {
 import { createUiActionHandler } from "../../application/uiAction.js";
 import { appObject } from "../../scripts/appVars.js";
 import { environmentOptimizationService } from "../../services/environmentOptimizationService.js";
-import {
-  isPlusRequiredError,
-  plusAccessService,
-} from "../../services/plusAccessService.js";
 import { getEnvironmentOptimizationCopy } from "./environmentOptimizationCopy.js";
 
 const DAYS = Object.freeze([
@@ -280,7 +276,6 @@ function renderOpenBehavior(container, state, signal) {
       });
       state.settings = nextState.settings;
     } catch (_saveError) {
-      if (isPlusRequiredError(_saveError)) return;
       error.textContent = copy.updateError;
       error.hidden = false;
     } finally {
@@ -426,13 +421,7 @@ function renderScheduleList(container, state, navigate, signal) {
   add.addEventListener(
     "click",
     createUiActionHandler(() => runButtonAction(add, async () => {
-      if (
-        await plusAccessService.requestIntent(
-          plusAccessService.intents.addPresetOptimizationSchedule,
-        )
-      ) {
-        navigate("environmentOptimizationScreen", { mode: "create" });
-      }
+      navigate("environmentOptimizationScreen", { mode: "create" });
     }), { label: copy.plusError }),
     { signal },
   );

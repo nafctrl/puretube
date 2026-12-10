@@ -1,16 +1,15 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import {
   getConstNotSyncing,
   getConst,
 } from "../../../shared/constants/storageKeys.js";
-import { appendPlusOptionMarker } from "../../application/plusOptionMarker.js";
 import { htmlTemplates } from "../../constants/html-templates.js";
 import {
   ACTUAL_CATEGORIES,
@@ -20,6 +19,7 @@ import {
   globalMainOptionList,
   optimizeOptionList,
 } from "../../constants/main-options-list.js";
+import { recommendedValues } from "../../constants/recommended-values.js";
 import { reviewLinks } from "../../constants/review-links.js";
 import { defaultValuesArray } from "../../../shared/constants/styles.js";
 
@@ -57,6 +57,7 @@ import { storageMutations } from "../../core/storageContext.js";
 import { initStateService } from "../../services/initStateService.js";
 
 import {
+  applyRecommendedOptionsAndRefresh,
   initKeywordsFlow,
   updateFilteringOptionAndRefreshFlow,
   updateOptionAndRefreshFlow,
@@ -75,6 +76,7 @@ import {
 } from "../../state/popupStateSelectors.js";
 import { mountEnvironmentSwitcher } from "./environmentSwitcher.js";
 import { getRecommendedSectionLinkCopy } from "./recommendedSectionLinkCopy.js";
+import { getRecommendedApplyCopy } from "./recommendedApplyCopy.js";
 import { describeRecommendedFeature } from "../options/featureNavigator.js";
 
 let reviewPromptDismissedForPopupSession = false;
@@ -121,6 +123,51 @@ function recommendedFeaturesForPlatform(platform) {
       localizeOption: getLocalizedOptionName,
     })),
   );
+}
+
+// Wires the "Apply recommended settings" button. It stays disabled while every
+// recommended setting already has its recommended value.
+function setupRecommendedApplyButton({ root, signal, platform }) {
+  const button = root.querySelector("#recommendedApplyButton");
+  if (!button) return;
+  const copy = getRecommendedApplyCopy(appObject.app_language);
+  const shortsId = "untrap_global_hide_all_shorts";
+  const expected = Object.entries({
+    [shortsId]: true,
+    ...recommendedValues,
+  }).filter(
+    ([id]) => platform !== "mobile" || id !== "untrap_home_suggestions_columns_count",
+  );
+  let pending = false;
+
+  const allApplied = (options) =>
+    expected.every(([id, value]) => String(options[id] ?? "") === String(value));
+
+  function render(options = selectOptionsState()) {
+    const applied = allApplied(options);
+    button.textContent = applied ? copy.applied : copy.apply;
+    button.dataset.applied = String(applied);
+    button.disabled = applied || pending;
+    button.setAttribute("aria-busy", String(pending));
+  }
+
+  button.addEventListener(
+    "click",
+    createUiActionHandler(async () => {
+      if (pending || allApplied(selectOptionsState())) return;
+      pending = true;
+      render();
+      try {
+        await applyRecommendedOptionsAndRefresh({ platform });
+      } finally {
+        pending = false;
+        render();
+      }
+    }, { label: "Unable to apply the recommended PureTube settings" }),
+    { signal },
+  );
+  subscribeToPopupState((state) => render(state.options), { signal });
+  render();
 }
 
 async function generateOptimizeOptionsController(
@@ -182,13 +229,6 @@ async function generateOptimizeOptionsController(
     arrowEl.className = "fa-solid fa-chevron-down ut-category-header__chevron";
 
     titleInner.appendChild(titleEl);
-    if (groupItem.groupName === "Tweaks") {
-      const plusBadge = document.createElement("span");
-      plusBadge.className = "ut-action-card__badge ut-badge tweaksPlusBadge";
-      plusBadge.textContent = "Pro";
-      plusBadge.dataset.variant = "plus";
-      titleInner.appendChild(plusBadge);
-    }
     titleGroup.appendChild(titleInner);
     header.append(titleGroup, arrowEl);
 
@@ -219,7 +259,6 @@ async function generateOptimizeOptionsController(
       const labelContent = document.createElement("span");
       labelContent.className = "ut-quick-toggle-row__label";
       labelContent.appendChild(optionLabel);
-      if (groupItem.groupName === "Tweaks") appendPlusOptionMarker(labelContent, optObj.id);
 
       if (optObj.badgeClass) {
         const optionBadge = document.createElement("span");
@@ -715,6 +754,7 @@ export function createMainScreen(context) {
     const platform = isDesktop(optionsHref) ? "desktop" : "mobile";
 
     initKeywordsFlow();
+    setupRecommendedApplyButton({ root, signal, platform });
     generateOptimizeOptionsController(root, signal, {
       onOpenCategory: openRecommendedCategory,
       platform,

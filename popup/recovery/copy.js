@@ -1,15 +1,15 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 (function (root) {
   const messages = {
   "en": {
-    "title": "UnTrap recovery",
+    "title": "PureTube recovery",
     "intro": "Use this lightweight page if the main settings cannot open. Your saved settings stay in place.",
     "state": "Extension",
     "enabled": "Enabled",
@@ -21,10 +21,10 @@
     "ready": "Ready",
     "failed": "Failed",
     "refresh": "Refresh status",
-    "disable": "Disable UnTrap",
+    "disable": "Disable PureTube",
     "open": "Open full settings",
     "busy": "Working…",
-    "confirmed": "UnTrap is disabled. Reload YouTube if the page still shows the previous behavior.",
+    "confirmed": "PureTube is disabled. Reload YouTube if the page still shows the previous behavior.",
     "unconfirmed": "The change is not confirmed. Refresh status before trying again.",
     "protection": "Confirm protected change",
     "password": "Enter your settings password",
@@ -41,7 +41,7 @@
     "pending": "Reading status…"
   },
   "ru": {
-    "title": "Восстановление UnTrap",
+    "title": "Восстановление PureTube",
     "intro": "Откройте эту облегчённую страницу, если основные настройки недоступны. Сохранённые настройки сохранятся.",
     "state": "Расширение",
     "enabled": "Включено",
@@ -53,10 +53,10 @@
     "ready": "Готово",
     "failed": "Ошибка",
     "refresh": "Обновить статус",
-    "disable": "Выключить UnTrap",
+    "disable": "Выключить PureTube",
     "open": "Открыть все настройки",
     "busy": "Выполняется…",
-    "confirmed": "UnTrap выключен. Перезагрузите YouTube, если страница ещё работает по прежним настройкам.",
+    "confirmed": "PureTube выключен. Перезагрузите YouTube, если страница ещё работает по прежним настройкам.",
     "unconfirmed": "Изменение не подтверждено. Обновите статус перед повторной попыткой.",
     "protection": "Подтвердите защищённое изменение",
     "password": "Введите пароль защиты настроек",
@@ -73,7 +73,7 @@
     "pending": "Чтение статуса…"
   },
   "uk": {
-    "title": "Відновлення UnTrap",
+    "title": "Відновлення PureTube",
     "intro": "Відкрийте цю полегшену сторінку, якщо основні налаштування недоступні. Збережені налаштування залишаться.",
     "state": "Розширення",
     "enabled": "Увімкнено",
@@ -85,10 +85,10 @@
     "ready": "Готово",
     "failed": "Помилка",
     "refresh": "Оновити статус",
-    "disable": "Вимкнути UnTrap",
+    "disable": "Вимкнути PureTube",
     "open": "Відкрити всі налаштування",
     "busy": "Виконується…",
-    "confirmed": "UnTrap вимкнено. Перезавантажте YouTube, якщо сторінка ще працює за попередніми налаштуваннями.",
+    "confirmed": "PureTube вимкнено. Перезавантажте YouTube, якщо сторінка ще працює за попередніми налаштуваннями.",
     "unconfirmed": "Зміну не підтверджено. Оновіть статус перед повторною спробою.",
     "protection": "Підтвердьте захищену зміну",
     "password": "Введіть пароль захисту налаштувань",

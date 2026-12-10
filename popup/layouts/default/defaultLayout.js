@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { configureAppShell, openAppMode, isAppSurface } from "../../application/appMode.js";
@@ -21,7 +21,6 @@ import { savePopupMenuSection, savePopupSummaryTab } from "../../application/pop
 import { createUiActionHandler } from "../../application/uiAction.js";
 import { checkIfNeedToBlockExtension } from "../../application/blockingNavigationFlow.js";
 import { isBrowserSafari } from "../../application/optionsCatalog.js";
-import { createPlusPromoFlow } from "../../application/plusPromoFlow.js";
 import { browser } from "../../../shared/globalHelpers.js";
 import { cooldownSkipConfirmationService } from "../../services/cooldownSkipConfirmationService.js";
 import { messagingService } from "../../services/messagingService.js";
@@ -70,15 +69,7 @@ const getHeaderSection = (routeName) =>
   headerUrlMatches[routeName]?.startsWith("summary") ? "summary" : "focus";
 
 function createStartPlusPromoFlow() {
-  return createPlusPromoFlow({
-    isSafari: isBrowserSafari,
-    openNativePlus: () => nativeAppService.open("plus"),
-    requestPurchaseFlow: (plusFeature) =>
-      messagingService.openPlusPromo({
-        plusFeature,
-        locale: globalThis.UnTrapUiCopy.getLocale(),
-      }),
-  });
+  return async () => {};
 }
 
 async function openPlusAccount(context) {
@@ -433,6 +424,7 @@ export function createDefaultLayout(context) {
     const drawerLayer = headerContainer.querySelector(".header-drawer-layer");
     const drawer = headerContainer.querySelector(".header-drawer");
     const plusCard = root.querySelector("#headerDrawerPlus");
+    if (plusCard) plusCard.closest(".header-drawer-plus")?.remove();
     const screenId = root.querySelector(".ut-screen")?.id;
     const drawerController = createOverlayController({
       overlay: drawerLayer,
@@ -468,20 +460,6 @@ export function createDefaultLayout(context) {
         event.preventDefault();
         menuButton.click();
       },
-      { signal },
-    );
-    plusCard.addEventListener(
-      "click",
-      createUiActionHandler(async () => {
-        closeNavigationDrawer();
-        const isPlusActive =
-          document.documentElement.dataset.plusState === "active";
-        if (!isPlusActive) {
-          await startPlusPromoFlow("general");
-          return;
-        }
-        await openPlusAccount(context);
-      }, { label: "Unable to open UnTrap Pro" }),
       { signal },
     );
 

@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { configureButton, runButtonAction } from "../../../../shared/ui/button.js";
@@ -14,7 +14,6 @@ import {
 import { htmlTemplates } from "../../../constants/html-templates.js";
 
 import { isBrowserSafari } from "../../../application/optionsCatalog.js";
-import { createPlusPromoFlow } from "../../../application/plusPromoFlow.js";
 import { createUiActionHandler } from "../../../application/uiAction.js";
 import { storageMutations } from "../../../core/storageContext.js";
 import {
@@ -27,7 +26,6 @@ import {
 import { storageService } from "../../../services/storageService.js";
 import { nativeAppService } from "../../../services/nativeAppService.js";
 import { messagingService } from "../../../services/messagingService.js";
-import { plusPromoModalService } from "../../../services/plusPromoModalService.js";
 import { getCrossPlatformSyncPresentation } from "./profileSyncPresentation.js";
 
 const t = (key) => globalThis.UnTrapUiCopy.get(key);
@@ -102,28 +100,8 @@ function getAccountName(root) {
 }
 
 function updatePlusSetupAlert(root) {
-  storageService
-    .get([getConstNotSyncing.notSyncingState, getConst.system])
-    .then((result) => {
-      const systemState = result[getConst.system] ?? {};
-      const notSyncingState = result[getConstNotSyncing.notSyncingState] ?? {};
-
-      const sharedState = systemState[getConst.sharedState] ?? {};
-
-      const isPro = notSyncingState[getConstNotSyncing.isUserPro] ?? false;
-      const uuid = sharedState[getConst.userUniqueIdentifier] ?? "";
-
-      const plusSetupAlert = root.querySelector("#plusSetupAlert");
-
-      if (isPro && !uuid) {
-        plusSetupAlert.dataset.state = "visible";
-      } else {
-        plusSetupAlert.dataset.state = "hidden";
-      }
-    })
-    .catch((error) =>
-      console.error("Unable to load the UnTrap Pro status", error),
-    );
+  const plusSetupAlert = root.querySelector("#plusSetupAlert");
+  if (plusSetupAlert) plusSetupAlert.dataset.state = "hidden";
 }
 
 async function updateCloudSyncingState(root) {
@@ -213,7 +191,6 @@ export function createProfileScreen(context) {
   const profileScreenController = new AbortController();
   const { signal } = profileScreenController;
   const profileAuthStorageListener = authStorageChangeListener(root);
-  const startPlusPromoFlow = createStartPlusPromoFlow(context);
 
   function mount() {
     getAccountName(root);
@@ -259,30 +236,10 @@ export function createProfileScreen(context) {
       { signal },
     );
 
-    root.querySelector("#plusSetupAlert").addEventListener(
-      "click",
-      createUiActionHandler(async () => {
-        if (isBrowserSafari()) {
-          await openSafariApp("account");
-        }
-      }, { label: "Unable to finish the UnTrap Pro setup" }),
-      { signal },
-    );
-
-    const plusButton = configureButton(root.querySelector("#profilePlusCta"), { variant: "primary", size: "large", fullWidth: true });
-    const plusIcon = document.createElement("span");
-    plusIcon.className = "ut-button__icon";
-    plusIcon.setAttribute("aria-hidden", "true");
-    plusIcon.append(plusButton.querySelector("i"));
-    plusButton.append(plusIcon);
-    plusButton.addEventListener(
-      "click",
-      createUiActionHandler(
-        () => runButtonAction(plusButton, startPlusPromoFlow),
-        { label: "Unable to start the Pro offer" },
-      ),
-      { signal },
-    );
+    const plusButton = root.querySelector("#profilePlusCta");
+    if (plusButton) {
+      plusButton.closest(".plusPromotionCard")?.remove();
+    }
 
     root
       .querySelector(`#${getConstNotSyncing.isCloudSyncingData}`)
@@ -318,12 +275,6 @@ export function createProfileScreen(context) {
               ).checked = false;
 
               await storageMutations.setCloudSyncingState(false);
-
-              if (isBrowserSafari()) {
-                await startPlusPromoFlow();
-              } else {
-                plusPromoModalService.show({ promoSource: "sync" });
-              }
             }
           } else {
             root.querySelector(

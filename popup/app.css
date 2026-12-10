@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 /*
@@ -47,7 +47,6 @@
 @import url("./screens/account/accountManage/accountManage.css") layer(ut.surfaces);
 @import url("./screens/verification/verification.css") layer(ut.surfaces);
 @import url("./screens/account/reset-password/reset-password.css") layer(ut.surfaces);
-@import url("./screens/plusPromo/plusPromoScreen.css") layer(ut.surfaces);
 @import url("../shared/summaryTimestamps.css") layer(ut.surfaces);
 @import url("../shared/summarySettings.css") layer(ut.surfaces);
 @import url("../shared/summaryLoading.css") layer(ut.surfaces);

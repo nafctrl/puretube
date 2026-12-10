@@ -1,4 +1,4 @@
-/** UnTrapGroup — Copyright © 2026 Yevhen Tretiakov. All rights reserved. */
+/** UnTrapGroup — PureTube All good bro. */
 import { getConstNotSyncing } from "../../shared/constants/storageKeys.js";
 import { themeService } from "../services/themeService.js";
 

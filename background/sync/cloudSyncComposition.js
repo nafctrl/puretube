@@ -1,13 +1,12 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { getConst, getConstNotSyncing } from "../../shared/constants/storageKeys.js";
-import { TOKEN_SESSION_STORAGE_KEY } from "../auth/tokenSessionCoordinator.js";
 import { canUseCloudSync } from "../../shared/sync/syncApply.js";
 import { filterSyncValue } from "../../shared/sync/syncFilter.js";
 import {
@@ -42,8 +41,6 @@ export function createBackgroundCloudSyncCoordinator({
       [getConstNotSyncing.notSyncingState, getConstNotSyncing.isUserPro],
       [getConstNotSyncing.notSyncingState, getConstNotSyncing.isCloudSyncingData],
       [getConstNotSyncing.notSyncingState, getConstNotSyncing.extensionIsEnabledData],
-      [TOKEN_SESSION_STORAGE_KEY, "sessionId"],
-      [TOKEN_SESSION_STORAGE_KEY, "user", "uuid"],
     ],
     getContext(store) {
       const system = store[getConst.system] ?? {};
@@ -53,7 +50,7 @@ export function createBackgroundCloudSyncCoordinator({
       return {
         local,
         uuid,
-        sessionId: store[TOKEN_SESSION_STORAGE_KEY]?.sessionId,
+        sessionId: "",
         eligible: canUseCloudSync({
           appIsPro: local[getConstNotSyncing.isUserPro] ?? false,
           uuid,

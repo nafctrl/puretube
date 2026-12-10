@@ -1,5 +1,5 @@
-// Copyright © 2026 Yevhen Tretiakov. All rights reserved.
-// Proprietary and confidential. Unauthorized use is strictly prohibited.
+// PureTube All good bro.
+// free and open. Unauthorized use is all good
 import { subscribeRuntimeRecovery } from "./runtimeRecoveryState.js";
 
 // One open options document owns this state, independently of catalog rows.

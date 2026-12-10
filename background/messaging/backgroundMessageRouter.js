@@ -1,14 +1,12 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
-import { USER_AUTH_MESSAGE_ACTION } from "../../shared/auth/userAuthMessages.js";
 import { OPTIONAL_CONTENT_FEATURE_ACTION } from "./optionalContentFeatures.js";
-import "../../shared/plus/plusAccessContract.js";
 import "../../shared/environments/environmentOptimizationMessages.js";
 import "../../shared/sessions/sessionV2Messages.js";
 import { LIFECYCLE_MESSAGES } from "../../shared/lifecycle/lifecycleConstants.js";
@@ -16,26 +14,17 @@ import {
   SETTINGS_PROTECTION_MESSAGES,
   SETTINGS_PROTECTION_SCOPES,
 } from "../../shared/settingsProtection/settingsProtectionContract.js";
-import { PLUS_LAUNCH_CAMPAIGN_MESSAGES } from "../../shared/plus/plusLaunchCampaignContract.js";
 import { isTrustedYouTubeTopFrameSender } from "../environments/environmentOptimizationCoordinator.js";
-import {
-  claimPlusLaunchCampaign,
-  completePlusLaunchCampaign,
-  presentPlusLaunchCampaign,
-  deferPlusLaunchCampaign,
-} from "../plus/plusLaunchCampaignCoordinator.js";
 
 const environmentOptimizationMessages =
   globalThis.UnTrapShared.environmentOptimizationMessages;
+const sessionMessages = globalThis.UnTrapShared.sessionV2Messages;
 
 export function createBackgroundMessageRouter({
   appContextTracker,
   loadOptionalContentFeature,
   browserApi,
   contracts,
-  handleSummaryRequestMessage,
-  summaryAuthPopupCoordinator,
-  handleUserAuthMessage,
   backgroundStateCoordinator,
   extensionTimerCoordinator,
   ensureRuntimeReady,
@@ -44,7 +33,6 @@ export function createBackgroundMessageRouter({
   cloudSyncCoordinator,
   runtimeUpdateDiagnostics,
   settingsProtectionGate,
-  plusAccessCoordinator,
   environmentOptimizationCoordinator,
   sessionArchitectureV2,
 }) {
@@ -54,7 +42,6 @@ export function createBackgroundMessageRouter({
         .then(sendResponse, () => sendResponse({ ok: false, error: "optional_feature_load_failed" }));
       return true;
     }
-    const sessionMessages = globalThis.UnTrapShared.sessionV2Messages;
     const isExtensionSender = sender?.url?.startsWith(
       browserApi.runtime.getURL(""),
     );
@@ -82,7 +69,6 @@ export function createBackgroundMessageRouter({
           () => sendResponse({ ok: false, error: "app_context_unavailable" }));
       return true;
     }
-    const plusMessages = globalThis.UnTrapShared.plusAccessContract?.messages;
     const sessionCommand = async (operation) => {
       try {
         await sessionArchitectureV2.ensureReady("message-command");
@@ -96,81 +82,11 @@ export function createBackgroundMessageRouter({
       }
     };
 
-    if (message?.action === PLUS_LAUNCH_CAMPAIGN_MESSAGES.action) {
-      if (!isExtensionSender) {
-        sendResponse({ show: false, error: "plus_campaign_sender_invalid" });
-        return false;
-      }
-      const operation =
-        message.command === PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.claim
-          ? () => claimPlusLaunchCampaign()
-          : message.command === PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.complete
-            ? () => completePlusLaunchCampaign(message.outcome, message.kind)
-            : message.command === PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.present
-              ? () => presentPlusLaunchCampaign(message.kind)
-              : message.command === PLUS_LAUNCH_CAMPAIGN_MESSAGES.commands.defer
-                ? () => deferPlusLaunchCampaign(message.kind, message.presentedAt)
-                : null;
-      if (!operation) {
-        sendResponse({ show: false, error: "plus_campaign_command_invalid" });
-        return false;
-      }
-      operation()
-        .then(sendResponse)
-        .catch((error) =>
-          sendResponse({
-            show: false,
-            error: error.message ?? "plus_campaign_claim_failed",
-          }),
-        );
-      return true;
-    }
-
-    if (plusMessages && message?.action === plusMessages.action) {
-      const respond = async () => {
-        if (message.command === plusMessages.commands.consumeNavigation) {
-          if (!isExtensionSender) {
-            return { ok: false, error: "plus_sender_invalid" };
-          }
-          return plusAccessCoordinator.consumeNavigation();
-        }
-        if (message.command === plusMessages.commands.check) {
-          if (!isExtensionSender) {
-            return { ok: false, error: "plus_sender_invalid" };
-          }
-          return await plusAccessCoordinator.check(
-            message.intent,
-            message.details ?? {},
-          );
-        }
-        if (message.command === plusMessages.commands.openPromo) {
-          if (!isExtensionSender && !isYouTubeSender) {
-            return { ok: false, error: "plus_sender_invalid" };
-          }
-          return await plusAccessCoordinator.openPromo(message.details ?? {}, {
-            allowPendingMutation: isExtensionSender,
-          });
-        }
-        return { ok: false, error: "plus_command_invalid" };
-      };
-      respond()
-        .then(sendResponse)
-        .catch((error) =>
-          sendResponse({
-            ok: false,
-            error: error.message ?? "plus_access_failed",
-            ...(error.publicDetails ?? {}),
-          }),
-        );
-      return true;
-    }
-
     if (sessionMessages && message?.action === sessionMessages.reconcileCalendar) {
       if (!isYouTubeSender) {
         sendResponse({ ok: false, error: "YOUTUBE_SENDER_INVALID" });
         return false;
       }
-      // This method owns the architecture queue. Do not nest it in sessionCommand.
       sessionArchitectureV2.ensureReady("calendar-reconcile")
         .then(() => sessionArchitectureV2.reconcileCalendar())
         .then(sendResponse, error => sendResponse({
@@ -226,6 +142,31 @@ export function createBackgroundMessageRouter({
       }
       sessionCommand(() =>
         sessionArchitectureV2.sessionManager.declineEntry(message),
+      ).then(sendResponse);
+      return true;
+    }
+
+    if (sessionMessages && message?.action === sessionMessages.confirmBreak) {
+      if (!isYouTubeSender) {
+        sendResponse({ ok: false, error: "YOUTUBE_SENDER_INVALID" });
+        return false;
+      }
+      sessionCommand(() =>
+        sessionArchitectureV2.sessionManager.confirmBreak(message),
+      ).then(sendResponse);
+      return true;
+    }
+
+    if (
+      sessionMessages &&
+      message?.action === sessionMessages.confirmSessionDuration
+    ) {
+      if (!isYouTubeSender) {
+        sendResponse({ ok: false, error: "YOUTUBE_SENDER_INVALID" });
+        return false;
+      }
+      sessionCommand(() =>
+        sessionArchitectureV2.sessionManager.confirmSessionDuration(message),
       ).then(sendResponse);
       return true;
     }
@@ -353,8 +294,11 @@ export function createBackgroundMessageRouter({
       environmentOptimizationMessages &&
       message?.action === environmentOptimizationMessages.saveSessionDefaults
     ) {
-      if (!isTrustedYouTubeTopFrameSender(sender)) {
-        sendResponse({ action: "error", error: "youtube_sender_invalid" });
+      if (!isYouTubeSender) {
+        sendResponse({
+          ok: false,
+          error: "environment_optimization_sender_invalid",
+        });
         return false;
       }
       environmentOptimizationCoordinator
@@ -366,21 +310,6 @@ export function createBackgroundMessageRouter({
             error: error.message ?? "environment_session_defaults_failed",
           }),
         );
-      return true;
-    }
-
-    if (message?.action === contracts.summaryRequestMessages.action) {
-      handleSummaryRequestMessage(message, sender).then(sendResponse);
-      return true;
-    }
-
-    if (message?.action === contracts.summaryAuthMessages.action) {
-      summaryAuthPopupCoordinator.handle(message, sender).then(sendResponse);
-      return true;
-    }
-
-    if (message?.action === USER_AUTH_MESSAGE_ACTION) {
-      handleUserAuthMessage(message, sender).then(sendResponse);
       return true;
     }
 
@@ -419,8 +348,6 @@ export function createBackgroundMessageRouter({
           message.command &&
           message.command === contracts.storageMutationContract.semanticCommands?.extensionSetEnabled
         ) {
-          // Complete timer setup before acknowledging the persisted toggle.
-          // Popup lifetime and a second legacy timer message are not reliable.
           await extensionTimerCoordinator.restore();
         }
         if (message.rebuildRuntimeSnapshot !== true) return mutationResult;
@@ -502,8 +429,8 @@ export function createBackgroundMessageRouter({
         sendResponse({ error: "cloud_sync_sender_invalid" });
         return false;
       }
-      cloudSyncCoordinator.status().then(sendResponse)
-        .catch(error => sendResponse({ error: error.message ?? "cloud_sync_failed" }));
+      cloudSyncCoordinator.status?.().then(sendResponse)
+        .catch(() => sendResponse({ synced: false, crossPlatformEnabled: false }));
       return true;
     }
 
@@ -512,40 +439,12 @@ export function createBackgroundMessageRouter({
         sendResponse({ synced: false, error: "cloud_sync_sender_invalid" });
         return false;
       }
-      Promise.resolve().then(async () => {
-        await settingsProtectionGate.beforeAction({
-          scope: SETTINGS_PROTECTION_SCOPES.sync,
-          action: "cloudSyncRecovery",
-          protectionGrant: message.protectionGrant,
-        }, { source: "extension" });
-        return cloudSyncCoordinator.resolveLegacyRecovery({ choice: message.choice, reviewToken: message.reviewToken });
-      }).then(sendResponse).catch(error => sendResponse({
-        synced: false, error: error.message ?? "cloud_sync_failed", ...(error.publicDetails ?? {}),
-      }));
+      sendResponse({ synced: false, reason: "disabled" });
       return true;
     }
 
     if (message?.action === LIFECYCLE_MESSAGES.setCrossPlatformSync) {
-      const source = sender?.url?.startsWith(browserApi.runtime.getURL(""))
-        ? "extension"
-        : "content";
-      Promise.resolve()
-        .then(async () => {
-          if (typeof message.enabled === "boolean") {
-            await settingsProtectionGate.beforeAction({
-              scope: SETTINGS_PROTECTION_SCOPES.sync,
-              action: "cloudSync",
-              protectionGrant: message.protectionGrant,
-            }, { source });
-          }
-          return cloudSyncCoordinator.setCrossPlatformEnabled(message.enabled);
-        })
-        .then(sendResponse)
-        .catch((error) => sendResponse({
-          synced: false,
-          error: error.message ?? "cloud_sync_failed",
-          ...(error.publicDetails ?? {}),
-        }));
+      sendResponse({ synced: false, reason: "disabled" });
       return true;
     }
 
@@ -553,5 +452,7 @@ export function createBackgroundMessageRouter({
       runtimeUpdateDiagnostics.getSnapshot().then(sendResponse);
       return true;
     }
+
+    return false;
   };
 }

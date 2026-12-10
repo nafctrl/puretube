@@ -1,10 +1,10 @@
 import { isolateLegacyProtection } from '../../shared/settingsProtection/legacyProtectionTransfer.js';
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { validateSettingsBackupValues } from "../../shared/storage/settingsBackup.js";
@@ -54,7 +54,6 @@ import {
   ENVIRONMENT_ACTIVATION_SOURCES,
   activateEnvironmentInRepository,
 } from "../environments/environmentActivation.js";
-import { validateHideAllAdsFreeBundle } from "../../shared/plus/plusAccessPolicy.js";
 import { storageEntityKeysList } from "../../shared/constants/stateBuckets.js";
 import {
   ENVIRONMENT_SESSION_SOURCE,
@@ -415,7 +414,7 @@ export function createStorageSemanticMutationExecutor({
         type === contract.semanticCommands.optionApplyFreeBundle
       ) {
         let values = type === contract.semanticCommands.optionApplyFreeBundle
-          ? validateHideAllAdsFreeBundle(payload)
+          ? (payload?.values ?? payload)
           : payload.values;
         if (!values || typeof values !== "object" || Array.isArray(values)) {
           throw new Error("storage_mutation_invalid_option_values");

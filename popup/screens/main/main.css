@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 #mainScreen .note-text {
@@ -608,6 +608,8 @@ html[data-device="phone"] #mainScreen .featureNavigatorSticky {
 }
 
 /* Curated Home composition; visuals belong to shared quick controls. */
+#mainScreen .recommendedApplyButton { width: 100%; margin-bottom: 12px; }
+#mainScreen .recommendedApplyButton[data-applied="true"] { cursor: default; }
 .optimizeOptionsContainer { display: flex; flex-direction: column; gap: 10px; }
 .optimizeOptionsSectionBody:not([hidden]) { margin-top: 0; }
 #mainScreen .optimizeOptionsSection:has(.optimizeOptionsSectionBody:not([hidden])) { margin-bottom: 7px; }

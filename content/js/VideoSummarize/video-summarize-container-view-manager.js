@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 const summaryTemplateCopy = (key) => globalThis.UnTrapUiCopy.get(key);
@@ -203,7 +203,7 @@ function getLoginFormContent() {
   return `
     <div class="video-summarize-container">
       <div class="close-header">
-        <p class="close-container-title">UnTrap for YouTube</p>
+        <p class="close-container-title">PureTube for YouTube</p>
         <button
           type="button"
           class="ut-icon-button close-container header-close-action"

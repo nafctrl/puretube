@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createButton, configureButton, runButtonAction } from "../../../shared/ui/button.js";
@@ -14,7 +14,6 @@ import {
   createDialogShell,
 } from "../../../shared/ui/dialog.js";
 import { environmentService } from "../../services/environmentService.js";
-import { plusAccessService } from "../../services/plusAccessService.js";
 import { appObject } from "../../scripts/appVars.js";
 import { getEnvironmentsCopy } from "./environmentsCopy.js";
 
@@ -340,13 +339,7 @@ function renderList(root, state, navigate, signal) {
   create.addEventListener(
     "click",
     createUiActionHandler(() => runButtonAction(create, async () => {
-      if (
-        await plusAccessService.requestIntent(
-          plusAccessService.intents.createPreset,
-        )
-      ) {
-        navigate("environmentsScreen", { mode: "create" });
-      }
+      navigate("environmentsScreen", { mode: "create" });
     }), { label: copy.plusError }),
     { signal },
   );

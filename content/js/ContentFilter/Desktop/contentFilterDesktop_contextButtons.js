@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 // This script determine when context menu is opened and add block buttons depends on content type
@@ -25,7 +25,6 @@
   // MARK: - Add Buttons to context menu
 
   function handleFilterMutationError(error) {
-    if (["plus_required", "native_entitlement_unavailable"].includes(error?.message)) return;
     diagnostics?.count("contextMenuDesktop", "errors");
     console.error("Unable to update the UnTrap Content Filter", error);
   }

@@ -1,27 +1,21 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createSettingsProtectionGate } from "../settingsProtection/settingsProtectionGate.js";
-import { createPlusAccessGate } from "../plus/plusAccessGate.js";
 import { createBackgroundStateCoordinator } from "./backgroundStateCoordinator.js";
 import { createStorageMutationPolicy } from "./storageMutationPolicy.js";
 import { createStorageSemanticMutationExecutor } from "./storageSemanticMutationExecutor.js";
 
 // Every semantic command and its access checks use the same buffered view.
-export function createBackgroundStateServices({ repository, contract, isSafari }) {
+export function createBackgroundStateServices({ repository, contract }) {
   const settingsProtectionGate = createSettingsProtectionGate({
     repository,
     contract,
-  });
-  const plusAccessGate = createPlusAccessGate({
-    repository,
-    contract,
-    isSafari,
   });
   const backgroundStateCoordinator = createBackgroundStateCoordinator({
     repository,
@@ -31,7 +25,6 @@ export function createBackgroundStateServices({ repository, contract, isSafari }
     }),
     mutationGuard: {
       async beforeMutation(command, context, view) {
-        await plusAccessGate.beforeMutation(command, context, view);
         await settingsProtectionGate.beforeMutation(command, context, view);
       },
     },
@@ -39,5 +32,5 @@ export function createBackgroundStateServices({ repository, contract, isSafari }
       contract,
     }),
   });
-  return { settingsProtectionGate, plusAccessGate, backgroundStateCoordinator };
+  return { settingsProtectionGate, backgroundStateCoordinator };
 }

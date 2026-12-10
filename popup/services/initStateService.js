@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import {
@@ -11,7 +11,6 @@ import {
   getConstNotSyncing,
 } from "../../shared/constants/storageKeys.js";
 import { defaultValuesArray } from "../../shared/constants/styles.js";
-import { PLUS_FRESH_INSTALL_OPTION_DEFAULTS } from "../../shared/plus/plusAccessPolicy.js";
 
 import { storageService } from "./storageService.js";
 import { uiStateService } from "./uiStateService.js";
@@ -26,9 +25,7 @@ export const initStateService = {
     if (!runtimeSnapshot) {
       const cssStyleArray = [];
       const optionState = {};
-      const defaultOverrides = isBrowserSafari()
-        ? {}
-        : PLUS_FRESH_INSTALL_OPTION_DEFAULTS;
+      const defaultOverrides = {};
 
       defaultValuesArray.forEach((item) => {
         optionState[item.id] = Object.hasOwn(defaultOverrides, item.id)

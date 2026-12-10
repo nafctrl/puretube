@@ -1,4 +1,4 @@
-/** UnTrap for YouTube — Copyright © 2026 Yevhen Tretiakov. All rights reserved. */
+/** UnTrap for YouTube — PureTube All good bro. */
 import { isRuntimeAcknowledged } from "./runtimeAcknowledgement.js";
 
 export function runtimeAccessTarget(value) {

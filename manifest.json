@@ -45,7 +45,6 @@
       "js": [
         "content/runtime/contentDiagnostics.js",
         "shared/runtime/storageMutationContract.js",
-        "shared/plus/plusAccessContract.js",
         "shared/auth/summaryAuthMessages.js",
         "shared/auth/summaryRequestMessages.js",
         "shared/auth/summaryRequestIdentity.js",
@@ -156,8 +155,6 @@
       "js": [
         "content/runtime/contentDiagnostics.js",
         "content/runtime/contentFilterRuntime.js",
-        "shared/plus/plusAccessContract.js",
-        "content/ui/plusPromo.js",
         "content/js/DisableVideoAutoPlay/disableVideoAutoPlay.js",
         "content/js/ContentFilter/Desktop/contentFilterDesktop_helpers.js",
         "content/js/ContentFilter/Desktop/contentFilterDesktop_blocker.js",
@@ -216,8 +213,6 @@
       "js": [
         "content/runtime/contentDiagnostics.js",
         "content/runtime/contentFilterRuntime.js",
-        "shared/plus/plusAccessContract.js",
-        "content/ui/plusPromo.js",
         "content/js/DisableVideoAutoPlay/disableVideoAutoPlay.js",
         "content/js/ContentFilter/Mobile/contentFilterMobile_helpers.js",
         "content/js/ContentFilter/Mobile/contentFilterMobile_blocker.js",

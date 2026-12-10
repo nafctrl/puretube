@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 const videoSummarizeWindowConfig = {
@@ -322,18 +322,6 @@ if (!globalThis.__untrapSummaryPlusOfferHandlerInstalled) {
     const trigger = event.target?.closest?.("[data-open-plus-offer]");
     if (!trigger) return;
     event.preventDefault();
-    if (isBrowserSafari()) {
-      window.location.href = "untrapforyt://";
-      return;
-    }
-    const contract = globalThis.UnTrapShared?.plusAccessContract;
-    const browserApi = globalThis.browser ?? globalThis.chrome;
-    if (!contract || !browserApi?.runtime?.sendMessage) return;
-    void browserApi.runtime.sendMessage({
-      action: contract.messages.action,
-      command: contract.messages.commands.openPromo,
-      details: { plusFeature: contract.features.videoSummary },
-    });
   });
 }
 

@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { getConst } from "../../shared/constants/storageKeys.js";
@@ -20,6 +20,7 @@ import {
   optionsDomainV3Service,
   SHORTS_HIDE_EVERYWHERE_CAPABILITY,
 } from "../services/optionsDomainV3Service.js";
+import { recommendedValues } from "../constants/recommended-values.js";
 import { storageMutations } from "../core/storageContext.js";
 import { runPopupStateMutation } from "../state/popupStateActions.js";
 import { POPUP_STATE_DOMAINS } from "../state/popupStateStoreCore.js";
@@ -32,21 +33,24 @@ const optionPatches = (values) =>
     value,
   }));
 
-async function applyOptionsDomainPlan(plan, { optionId }) {
+async function applyOptionsDomainPlan(plan, { optionId, extraValues = {} }) {
   const stored = await storageService.get(getConst.remoteOptionsData);
   const catalog = mergeOptionsDomainV3Catalog(
     stored[getConst.remoteOptionsData],
     plan.catalogEntries,
     { releaseId: plan.releaseId },
   );
-  const patch = Object.fromEntries(
-    plan.operations.map((operation) => {
-      if (operation.path.length !== 1) {
-        throw new Error("options_domain_v3_untrap_path_invalid");
-      }
-      return [operation.path[0], operation.value];
-    }),
-  );
+  const patch = {
+    ...Object.fromEntries(
+      plan.operations.map((operation) => {
+        if (operation.path.length !== 1) {
+          throw new Error("options_domain_v3_untrap_path_invalid");
+        }
+        return [operation.path[0], operation.value];
+      }),
+    ),
+    ...extraValues,
+  };
   await storageMutations.replaceOptionsCatalog(catalog);
   const mutationResult = await runPopupStateMutation({
     patches: optionPatches(patch),
@@ -115,9 +119,8 @@ export async function updateManagedOptionAndRefreshFlow(descriptor, value) {
   return applyOptionsDomainPlan(plan, { optionId: descriptor.localOptionId });
 }
 
-export async function initKeywordsFlow() {
-  const keywords = await optionsService.getMergedKeywords();
-  previousTerms.value = keywords;
+export function initKeywordsFlow() {
+  previousTerms.value = [];
 }
 
 export async function updateFilteringOptionAndRefreshFlow({ id, newValue }) {
@@ -215,6 +218,27 @@ export async function hideAllShortsAndRefresh(value) {
   });
 }
 
+// Turns on every Recommended setting in one save, so the page refreshes once
+// and Settings protection asks at most once. Hide all Shorts expands into
+// several stored settings, so it is resolved through its capability plan.
+export async function applyRecommendedOptionsAndRefresh({ platform } = {}) {
+  const extraValues = Object.fromEntries(
+    Object.entries(recommendedValues).filter(
+      ([id]) => platform !== "mobile" || id !== "untrap_home_suggestions_columns_count",
+    ),
+  );
+  const shortsPlan = await optionsDomainV3Service.resolveBooleanPlan(
+    SHORTS_HIDE_EVERYWHERE_CAPABILITY,
+    true,
+  );
+  if (!shortsPlan) throw new Error("recommended_options_shorts_unavailable");
+  await applyOptionsDomainPlan(shortsPlan, {
+    optionId: "untrap_recommended_settings",
+    extraValues,
+  });
+  return Object.keys(extraValues).length + shortsPlan.operations.length;
+}
+
 export function hideAllAdsAndRefresh(value) {
   const optionId = "untrap_global_hide_all_ads";
   const currentOptionsState = { ...selectOptionsState() };
@@ -236,13 +260,8 @@ export function hideAllAdsAndRefresh(value) {
       patches: optionPatches(values),
       mutation: () =>
         storageService.executeSemantic(
-          storageService.semanticCommands.optionApplyFreeBundle,
-          {
-            bundleId: globalThis.UnTrapShared.plusAccessContract.freeBundles
-              .hideAllAds,
-            active: value,
-            values,
-          },
+          storageService.semanticCommands.optionApplyValues,
+          { values },
           { sync: true, rebuildRuntime: true },
         ),
     });

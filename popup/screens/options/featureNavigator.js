@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createOutlineIcon } from "../../../shared/ui/outlineIcons.js";
@@ -459,21 +459,12 @@ function createNavigationRow({
   return button;
 }
 
-function createSection(title, { plusContext = false } = {}) {
+function createSection(title) {
   const section = document.createElement("section");
   section.className = "featureNavigatorSection";
   const heading = document.createElement("h3");
   heading.className = "featureNavigatorSectionTitle";
   heading.textContent = title;
-  if (plusContext) {
-    heading.dataset.plusContext = "true";
-    heading.setAttribute("aria-label", `${title} · UnTrap Pro`);
-    const badge = document.createElement("span");
-    badge.className = "ut-action-card__badge ut-badge featureNavigatorPlusBadge";
-    badge.textContent = "Pro";
-    badge.dataset.variant = "plus";
-    heading.appendChild(badge);
-  }
   const list = document.createElement("div");
   list.className = "featureNavigatorList";
   section.append(heading, list);
@@ -662,9 +653,7 @@ export function createFeatureNavigator({
     }
     fragment.appendChild(quickAccess.section);
 
-    const allFeaturesSection = createSection(copy.allFeatures, {
-      plusContext: true,
-    });
+    const allFeaturesSection = createSection(copy.allFeatures);
     for (const category of groups) {
       const features = categoryFeatures(category);
       const activeCount = features.filter((feature) =>

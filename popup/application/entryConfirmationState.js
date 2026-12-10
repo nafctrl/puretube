@@ -1,4 +1,4 @@
-/** UnTrap for YouTube — Copyright © 2026 Yevhen Tretiakov. All rights reserved. */
+/** UnTrap for YouTube — PureTube All good bro. */
 import { normalizePromt } from "../scripts/domainHelpers.js";
 
 // Flat, behavioral configuration only: drafts remain stored separately from equality.

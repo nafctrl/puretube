@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { isAppSurface, readAppRoute } from "../application/appMode.js";
@@ -31,8 +31,6 @@ import { renderStartupError } from "../application/startupError.js";
 import { popupStartupTimeline } from "../application/popupStartupTimeline.js";
 import { installRuntimeActionErrorBoundary } from "../application/runtimeActionFeedback.js";
 import { settingsProtectionConfirmationService } from "../services/settingsProtectionConfirmationService.js";
-import { plusPromoModalService } from "../services/plusPromoModalService.js";
-import { plusLaunchAnnouncementService } from "../services/plusLaunchAnnouncementService.js";
 import { isSidePanelSurface } from "../../shared/ui/actionSurface.js";
 import { popupStateStore } from "../state/popupStateStore.js";
 import { setIsDisabledPopupState, setExtensionTheme, setLoginState } from "../application/popupInitialUiState.js";
@@ -43,9 +41,6 @@ storageService.setSyncHook(updateSettingsStringInCloud);
 storageService.setProtectionHandler(
   settingsProtectionConfirmationService.requestGrant,
 );
-plusPromoModalService.setNavigateHandler(navigate);
-storageService.setPlusHandler(plusPromoModalService.show);
-storageService.setEntitlementRefreshHandler(messagingService.userAuthStatus);
 
 async function prepareStorageSchema() {
   try {
@@ -150,7 +145,6 @@ async function bootstrap() {
         startupRetryAllowed = isRetryableReadinessFailure(error);
         throw error;
       }
-      await popupStartupTimeline.track("plus_launch_campaign", plusLaunchAnnouncementService.claim);
       await popupStartupTimeline.track(
         "base_runtime_state",
         initializeBaseRuntimeState,
@@ -171,7 +165,6 @@ async function bootstrap() {
       restoreUserSessionInBackground();
     });
     popupStartupTimeline.completeAttempt();
-    await plusLaunchAnnouncementService.showClaimed();
   } catch (error) {
     popupStartupTimeline.completeAttempt(error);
     throw error;

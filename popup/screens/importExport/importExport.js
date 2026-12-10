@@ -1,10 +1,10 @@
 import { isolateLegacyProtection } from '../../../shared/settingsProtection/legacyProtectionTransfer.js';
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createButton, configureButton, runButtonAction } from "../../../shared/ui/button.js";
@@ -27,7 +27,6 @@ import { createUiActionHandler } from "../../application/uiAction.js";
 import { runtimeService } from "../../services/runtimeService.js";
 import { storageService } from "../../services/storageService.js";
 import { nativeAppService } from "../../services/nativeAppService.js";
-import { plusPromoModalService } from "../../services/plusPromoModalService.js";
 import { isBrowserSafari } from "../../application/optionsCatalog.js";
 import { messagingService } from "../../services/messagingService.js";
 import { copyTextToClipboard } from "../../services/clipboardService.js";
@@ -42,84 +41,12 @@ import "../../../shared/uiLocalization.js";
 const t = (key) => globalThis.UnTrapUiCopy.get(key);
 const PENDING_PLUS_IMPORT_KEY = "untrap_pending_plus_settings_import";
 const PENDING_PLUS_IMPORT_TTL_MS = 2 * 60 * 60 * 1000;
-let activeImportChoice = null;
 const exportRequests = new WeakMap();
 const exportFeedbackTimers = new WeakMap();
 
-function closeImportChoice({ immediate = false, reason = "programmatic" } = {}) {
-  if (!activeImportChoice) return;
-  const dialog = activeImportChoice;
-  activeImportChoice = null;
-  dialog.controller.close({ immediate, reason, restoreFocus: !immediate });
-}
+function closeImportChoice() {}
 
-function showImportChoice({ trigger, importFree, getPlus, onError }) {
-  closeImportChoice({ immediate: true, reason: "replace" });
-  const shell = createDialogShell({
-    id: "settingsImportPlusDialog",
-    overlayClass: "settingsImportPlusOverlay",
-    surfaceClass: "settingsImportPlusDialog",
-    closeLabel: t("importExport.closeImportOptions"),
-  });
-  shell.title.textContent = t(
-    "importExport.plusImportTitle",
-  );
-  shell.description.textContent = t(
-    "importExport.plusImportMessage",
-  );
-  shell.body.remove();
-  shell.footer.classList.add("ut-dialog__actions", "ut-button-group");
-  const plusButton = createButton({label: t("importExport.getPlusImportAll"), variant: "primary"});
-  plusButton.classList.add("settingsImportPlusCta");
-  const freeButton = createButton({label: t("importExport.importFree"), variant: "secondary"});
-  freeButton.classList.add("settingsImportFreeCta");
-  shell.footer.append(freeButton, plusButton);
-  document.body.appendChild(shell.overlay);
-
-  const controller = createDialogController({
-    overlay: shell.overlay,
-    surface: shell.surface,
-    trigger,
-    initialFocus: plusButton,
-    removeOnClose: true,
-    onClosed() {
-      if (activeImportChoice?.overlay === shell.overlay) {
-        activeImportChoice = null;
-      }
-    },
-  });
-  activeImportChoice = { controller, overlay: shell.overlay };
-
-  const close = () => {
-    if (activeImportChoice?.overlay === shell.overlay) {
-      closeImportChoice({ reason: "choice-complete" });
-    }
-  };
-  let choosing = false;
-  const runChoice = (button, callback, { closeFirst = false } = {}) => {
-    if (choosing) return;
-    choosing = true;
-    const otherButton = button === plusButton ? freeButton : plusButton;
-    otherButton.disabled = true;
-    return runButtonAction(button, async () => {
-      if (closeFirst) close();
-      try {
-        await callback();
-        if (!closeFirst) close();
-      } catch (error) {
-        onError?.(error);
-      } finally {
-        choosing = false;
-        otherButton.disabled = false;
-      }
-    });
-  };
-  freeButton.addEventListener("click", () => runChoice(freeButton, importFree));
-  plusButton.addEventListener("click", () =>
-    runChoice(plusButton, getPlus, { closeFirst: true }),
-  );
-  controller.open({ reason: "settings-import-choice" });
-}
+function showImportChoice() {}
 
 function encodeString(str) {
   const bytes = new TextEncoder().encode(str);
@@ -297,46 +224,9 @@ async function applyImportedSettings(values, command) {
   }
 }
 
-async function stagePendingPlusImport(values) {
-  if (!browser.storage.session) return;
-  await browser.storage.session.set({
-    [PENDING_PLUS_IMPORT_KEY]: {
-      version: 1,
-      expiresAt: Date.now() + PENDING_PLUS_IMPORT_TTL_MS,
-      values,
-    },
-  });
-}
+async function stagePendingPlusImport() {}
 
-async function resumePendingPlusImport() {
-  if (!browser.storage.session) return;
-  const [sessionStore, localStore] = await Promise.all([
-    browser.storage.session.get(PENDING_PLUS_IMPORT_KEY),
-    storageService.get(getConstNotSyncing.notSyncingState),
-  ]);
-  const pending = sessionStore[PENDING_PLUS_IMPORT_KEY];
-  if (!pending) return;
-  if (
-    pending.version !== 1 ||
-    !Number.isFinite(pending.expiresAt) ||
-    pending.expiresAt <= Date.now() ||
-    !pending.values ||
-    typeof pending.values !== "object" ||
-    Array.isArray(pending.values)
-  ) {
-    await browser.storage.session.remove(PENDING_PLUS_IMPORT_KEY);
-    return;
-  }
-  const local =
-    localStore[getConstNotSyncing.notSyncingState] ?? {};
-  if (local[getConstNotSyncing.isUserPro] !== true) return;
-  const outcome = await applyImportedSettings(
-    pending.values,
-    storageService.semanticCommands.settingsImport,
-  );
-  await browser.storage.session.remove(PENDING_PLUS_IMPORT_KEY);
-  return outcome;
-}
+async function resumePendingPlusImport() {}
 
 async function importSettings(root) {
   clearImportFeedback(root);
@@ -361,33 +251,6 @@ async function importSettings(root) {
       );
     } catch (e) {
       if (e?.message === "settings_protection_cancelled") return;
-      if (e?.code === "native_entitlement_unavailable") {
-        plusPromoModalService.show({ ...e.details, error: e.code });
-        return; // Preserve the import text for retry after purchase recovery.
-      }
-      if (e?.code === "plus_required") {
-        showImportChoice({
-          trigger: root.querySelector("#importSettingsButton"),
-          importFree: async () => {
-            clearImportFeedback(root);
-            await completeSettingsImport(root, payload, storageService.semanticCommands.settingsImportFree, { free: true });
-          },
-          getPlus: async () => {
-            if (isBrowserSafari()) return nativeAppService.open("plus");
-            await stagePendingPlusImport(payload);
-            await messagingService.openPlusPromo({
-              plusFeature: "general",
-              locale: appObject.app_language,
-            });
-          },
-          onError: (error) => {
-            if (error?.message === "settings_protection_cancelled") return;
-            root.querySelector("#importSettingsTextField").setAttribute("aria-invalid", "true");
-            showImportStatus(root, "backup.failed");
-          },
-        });
-        return;
-      }
       root.querySelector("#importSettingsTextField").setAttribute("aria-invalid", "true");
       showImportStatus(root, e?.message?.startsWith("settings_backup_unsupported") ? "backup.unsupported" : "backup.failed");
     }

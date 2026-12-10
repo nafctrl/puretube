@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createOutlineIcon } from "../../shared/ui/outlineIcons.js";
@@ -175,7 +175,7 @@ export const layoutTemplates = {
       >
         <div class="ut-surface__header header-drawer-heading">
           <button type="button" class="header-drawer-brand untrap-app-launcher ut-focus-visible">
-            <span class="ut-surface__title header-drawer-title" id="headerNavigationTitle">UnTrap</span>
+            <span class="ut-surface__title header-drawer-title" id="headerNavigationTitle">PureTube</span>
           </button>
           <button
             type="button"
@@ -236,19 +236,6 @@ export const layoutTemplates = {
               })}
             </section>
           </nav>
-
-          <div class="header-drawer-plus">
-            <button type="button" id="headerDrawerPlus" class="header-drawer-plus-action">
-              <svg class="header-drawer-plus-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="m9 5 2.5 5.5L17 13l-5.5 2.5L9 21l-2.5-5.5L1 13l5.5-2.5L9 5Zm10-4 1.5 3.5L24 6l-3.5 1.5L19 11l-1.5-3.5L14 6l3.5-1.5L19 1Z"/>
-              </svg>
-              <span class="header-drawer-plus-copy">
-                <span class="header-drawer-plus-title">UnTrap Pro</span>
-                <span class="header-drawer-plus-description" data-untrap-copy-text="plus.sidebarDescription">${t("plus.sidebarDescription")}</span>
-              </span>
-              <svg class="header-drawer-plus-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
-            </button>
-          </div>
         </div>
       </aside>
     </div>

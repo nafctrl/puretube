@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 const DISABLE_DESTINATION = "destination.disableExtension";
@@ -18,7 +18,7 @@ export function createFeatureSearchDestinations(localize) {
     title,
     categoryTitle: section,
     keywords: ["temporarily disable", "temporary disable", "pause extension",
-      "disable UnTrap", "turn off extension", "10 minutes", "30 minutes",
+      "disable PureTube", "turn off extension", "10 minutes", "30 minutes",
       localize(".turn-off-10minutes-text"), localize(".turn-off-30minutes-text")],
   }];
 }

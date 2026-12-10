@@ -1,16 +1,16 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { createUiActionHandler } from "./uiAction.js";
 import { createOptionFeedbackState } from "./optionFeedbackState.js";
 
 const handledErrors = new Set([
-  "settings_protection_cancelled", "plus_required", "native_entitlement_unavailable",
+  "settings_protection_cancelled",
 ]);
 
 function createErrorFeedback(row, id, signal, failureMessage, readValue, state) {

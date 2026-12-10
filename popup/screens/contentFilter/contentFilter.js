@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import "../../../shared/ui/segmentedControl.js";
@@ -14,10 +14,8 @@ import {
   getConst,
   getConstNotSyncing,
 } from "../../../shared/constants/storageKeys.js";
-import { countUniqueStringRulesAcrossKeys } from "../../../shared/plus/plusAccessPolicy.js";
 
 import { storageService } from "../../services/storageService.js";
-import { plusPromoModalService } from "../../services/plusPromoModalService.js";
 import { storageMutations } from "../../core/storageContext.js";
 import {
   selectNotSyncingState,
@@ -58,29 +56,7 @@ function syncContentFilterPreferences(root) {
 
 function syncContentFilterLimit(root) {
   const status = root.querySelector(".contentFilterLimitStatus");
-  const isPlus = Boolean(
-    selectNotSyncingState()[getConstNotSyncing.isUserPro],
-  );
-  const safari = isBrowserSafari();
-  const nativeLocal = document.documentElement.dataset.localAccess;
-  const nativePlus = document.documentElement.dataset.plusState === "active";
-  if (safari ? nativeLocal !== "free" || nativePlus : isPlus) {
-    status.hidden = true;
-    return;
-  }
-
-  const count = countUniqueStringRulesAcrossKeys(
-    selectYoutubePageState(),
-    CONTENT_FILTER_KEYS,
-  );
-  status.querySelector(".contentFilterLimitCount").textContent = t(
-    "contentFilter.freeRuleCount",
-    { count, limit: plusContract.limits.contentFilterRules },
-  );
-  status.querySelector(".contentFilterLimitCta").textContent = t(
-    "contentFilter.getUnlimited",
-  );
-  status.hidden = false;
+  if (status) status.hidden = true;
 }
 
 function syncContentFilterScreen(root) {
@@ -187,13 +163,6 @@ export function createContentFilterScreen(context) {
     document.addEventListener("native-local-access-changed", () => syncContentFilterLimit(root), { signal });
     subscribeToPopupState(() => syncContentFilterScreen(root), { signal });
     presentTab();
-
-    root.querySelector(".contentFilterLimitCta").addEventListener("click", () =>
-      plusPromoModalService.show({
-        plusFeature: plusContract.features.contentFilter,
-        plusReason: "rule_limit",
-        promoSource: "content_filter_limit",
-      }), { signal });
 
     const tabs = [...root.querySelectorAll(".contentFilterTabs [role='tab']")];
     globalThis.UnTrapSegmentedControl.mount(root.querySelector(".contentFilterTabs"), { signal });

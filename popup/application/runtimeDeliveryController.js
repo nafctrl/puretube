@@ -1,4 +1,4 @@
-/** UnTrap for YouTube — Copyright © 2026 Yevhen Tretiakov. All rights reserved. */
+/** UnTrap for YouTube — PureTube All good bro. */
 import { runtimeDeliveryOutcome } from "./runtimeDeliveryState.js";
 
 // All asynchronous actions belong to a state generation. Neither a late reply

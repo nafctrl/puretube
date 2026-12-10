@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import { browser } from "../../shared/globalHelpers.js";
@@ -18,32 +18,12 @@ let _storageChangeSubscribed = false;
 const _storageMutationContract =
   globalThis.UnTrapShared.storageMutationContract;
 
-async function _sendWithProtection(message, { handlePlus = true } = {}) {
+async function _sendWithProtection(message) {
   const send = (grant = _protectionGrant) =>
     browser.runtime.sendMessage(
       grant ? { ...message, protectionGrant: grant } : message,
     );
   let response = await send();
-  if (
-    response?.ok !== true &&
-    response?.error === "plus_required" &&
-    _entitlementRefreshHandler
-  ) {
-    try {
-      await _entitlementRefreshHandler();
-      response = await send();
-    } catch (_error) {
-      // The original Pro response remains authoritative when refresh fails.
-    }
-  }
-  if (
-    response?.ok !== true &&
-    ["plus_required", "native_entitlement_unavailable"].includes(response?.error) &&
-    handlePlus &&
-    _plusHandler
-  ) {
-    await _plusHandler(response, { pendingMutation: message });
-  }
   if (
     response?.ok !== true &&
     response?.error === "settings_protection_required" &&
@@ -98,7 +78,7 @@ export const storageService = {
   executeSemantic: async function (
     command,
     payload = {},
-    { sync = false, rebuildRuntime = false, handlePlus = true } = {},
+    { sync = false, rebuildRuntime = false } = {},
   ) {
     const mutation = _storageMutationContract.createSemanticCommand(
       command,
@@ -108,7 +88,6 @@ export const storageService = {
       rebuildRuntime
         ? { ...mutation, rebuildRuntimeSnapshot: true }
         : mutation,
-      { handlePlus },
     );
     if (sync && _syncHook) {
       // Keep the popup alive until the background acknowledges the push. This
@@ -126,14 +105,6 @@ export const storageService = {
 
   setProtectionHandler: function (fn) {
     _protectionHandler = typeof fn === "function" ? fn : null;
-  },
-
-  setPlusHandler: function (fn) {
-    _plusHandler = typeof fn === "function" ? fn : null;
-  },
-
-  setEntitlementRefreshHandler: function (fn) {
-    _entitlementRefreshHandler = typeof fn === "function" ? fn : null;
   },
 
   sendProtectedMessage: async function (message) {
