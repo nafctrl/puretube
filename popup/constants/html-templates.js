@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 export const htmlTemplates = {
@@ -30,7 +30,7 @@ export const htmlTemplates = {
               <div class="environmentPopoverList"></div>
               <div class="environmentPopoverDivider" aria-hidden="true"></div>
               <button type="button" class="ut-list-row ut-menu-option environmentPopoverAction environmentManageButton" role="menuitem">
-                <span>Manage Presets</span>
+                <span>Manage presets</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -51,7 +51,7 @@ export const htmlTemplates = {
                 <span class="ut-top-select__text environmentButtonText">
                   <span class="browserFeaturesButtonEyebrow">
                     <span class="ut-top-select__eyebrow environmentButtonLabel browserFeaturesButtonLabel"></span>
-                    <span class="ut-action-card__badge ut-badge browserFeaturesPlusBadge" data-variant="plus" aria-label="UnTrap Pro" hidden>Pro</span>
+                    <span class="ut-action-card__badge ut-badge browserFeaturesPlusBadge" data-variant="plus" aria-label="PureTube Pro" hidden>Pro</span>
                   </span>
                   <span class="browserFeaturesButtonValue">
                     <span class="ut-top-select__value environmentButtonName browserFeaturesButtonName"></span>
@@ -528,7 +528,7 @@ export const htmlTemplates = {
           </div></div>
           <div class="ut-field account-email-field">
             <input type="email" class="ut-text-input accountManageScreen-translate-4" id="accountManageEmail" aria-labelledby="accountDetailsTitle" disabled />
-            <span class="ut-badge account-email-badge" data-variant="plus" aria-label="UnTrap Pro">Pro</span>
+            <span class="ut-badge account-email-badge" data-variant="plus" aria-label="PureTube Pro">Pro</span>
           </div>
         </section>
         <form class="updatePasswordForm account-section" aria-labelledby="accountPasswordTitle">
@@ -861,8 +861,6 @@ export const htmlTemplates = {
           <p class="ut-field__error contentFilterError contentFilterStorageError" role="alert" hidden></p>
           <div class="contentFilterLimitStatus" hidden>
             <span class="contentFilterLimitCount"></span>
-            <span class="contentFilterLimitSeparator" aria-hidden="true">·</span>
-            <button type="button" class="contentFilterLimitCta ut-link-button"></button>
           </div>
         </section>
       </div>`,
@@ -932,7 +930,7 @@ export const htmlTemplates = {
           <button type="button" class="ut-icon-button backButton" data-variant="surface" data-purpose="back" aria-label="Back">
             <i class="fa-solid fa-chevron-left"></i>
           </button>
-          <h2 class="ut-screen-title">UnTrap Pro</h2>
+          <h2 class="ut-screen-title">PureTube Pro</h2>
         </div>
       </div>
 
@@ -1338,7 +1336,7 @@ export const htmlTemplates = {
         <section class="plusPromotionCard ut-panel" aria-labelledby="profilePlusTitle">
           <div class="plusPromotionHeader">
             <div>
-              <h3 class="pro-block-want-more-header" id="profilePlusTitle">UnTrap Pro</h3>
+              <h3 class="pro-block-want-more-header" id="profilePlusTitle">PureTube Pro</h3>
               <p class="subheader pro-block-want-more-subheader"></p>
             </div>
 

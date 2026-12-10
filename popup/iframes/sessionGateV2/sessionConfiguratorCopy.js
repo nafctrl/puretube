@@ -2,18 +2,18 @@ import { normalizeSupportedLocale } from "../../constants/locales.js";
 
 const labels = {
   en: [
-    "Configure Your Session",
+    "Configure your session",
     "Choose how you want to use YouTube this session.",
     "Preset",
     "How YouTube should behave during this session.",
-    "Session Duration",
+    "Session duration",
     "How long should this session last?",
-    "Inactivity Timeout",
+    "Inactivity timeout",
     "End the session after this much inactivity.",
     "Set custom duration",
     "Infinite",
     "Off",
-    "Start Session",
+    "Start session",
     "No time limit",
     "No inactivity timeout",
     "session",

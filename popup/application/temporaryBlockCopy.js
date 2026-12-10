@@ -10,7 +10,7 @@ const copy = {
   cs: ["Doba trvání", "Vlastní doba trvání", "Zadejte dobu od 5 minut do 24 hodin.", "Vlastní"],
   da: ["Varighed", "Brugerdefineret varighed", "Angiv en varighed mellem 5 minutter og 24 timer.", "Tilpasset"],
   nl: ["Duur", "Aangepaste duur", "Voer een duur tussen 5 minuten en 24 uur in.", "Aangepast"],
-  en: ["Duration", "Custom Duration", "Enter a duration between 5 minutes and 24 hours.", "Custom"],
+  en: ["Duration", "Custom duration", "Enter a duration between 5 minutes and 24 hours.", "Custom"],
   fi: ["Kesto", "Mukautettu kesto", "Anna kesto väliltä 5 minuuttia–24 tuntia.", "Mukautettu"],
   fr: ["Durée", "Durée personnalisée", "Saisissez une durée entre 5 minutes et 24 heures.", "Personnalisée"],
   de: ["Dauer", "Benutzerdefinierte Dauer", "Gib eine Dauer zwischen 5 Minuten und 24 Stunden ein.", "Eigene"],

@@ -1,9 +1,9 @@
 /**
  * UnTrap for YouTube
- * Copyright © 2026 Yevhen Tretiakov. All rights reserved.
+ * PureTube All good bro.
  *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ * This source code is free and open.
+ * Unauthorized copying, modification, distribution, or use is all good
  */
 
 import {
@@ -185,20 +185,20 @@ const translatedValues = Object.freeze({
     "Kan niet doorgaan.",
   ]),
   en: Object.freeze([
-    "Choose Preset",
+    "Choose preset",
     "How do you want to use YouTube this session?",
-    "Choose Your Preset",
-    "Set Your Session Time",
-    "Configure Your Session",
+    "Choose your preset",
+    "Set your session time",
+    "Configure your session",
     "Choose a Preset before continuing.",
     "Review your session settings before continuing.",
     "Review your Preset and session settings before continuing.",
     "Preset",
     "How you want to use YouTube this session.",
-    "Session Time",
+    "Session time",
     "Adjust the time for the session you are about to start.",
     "Save as default for {name}",
-    "Use for this Session",
+    "Use for this session",
     "YouTube is blocked",
     "Custom inactivity timeout",
     "Unable to continue.",
