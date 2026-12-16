@@ -114,7 +114,7 @@ export const myOtherAppsCards = [
     leftSideElement: `<img class="actionCardImage" alt="" src="popup/images/dumbPhoneLogo.png" />`,
     title: "Dumb Phone",
     subtitleClass: "moreScreen-translate-45",
-    href: "https://apps.apple.com/app/id6451376191",
+    href: "https://apps.apple.com/app/adilijokowi",
     customWrapper: linkActionCardWrapper,
   },
 ];

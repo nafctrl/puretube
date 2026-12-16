@@ -8,18 +8,18 @@
 
 export const reviewLinks = {
   safari:
-    "https://apps.apple.com/app/untrap-for-youtube/id1637438059?action=write-review",
-  firefox: "https://addons.mozilla.org/firefox/addon/untrap-for-youtube/",
-  edge: "https://microsoftedge.microsoft.com/addons/detail/untrap-for-youtube/ngnefladcohhmmibccafkdbcijjoppdo",
+    "https://apps.apple.com/app/",
+  firefox: "https://addons.mozilla.org/fire/",
+  edge: "https://microsoftedge.microsoft.com/addons",
   chrome:
-    "https://chromewebstore.google.com/detail/enboaomnljigfhfjfoalacienlhjlfil",
+    "https://chromewebstore.google.com/deta",
 };
 
 export const socialFocusLinks = {
   safari:
-    "https://apps.apple.com/us/app/socialfocus-hide-distractions/id1661093205",
-  firefox: "https://addons.mozilla.org/en-US/firefox/addon/socialfocus/",
-  edge: "https://microsoftedge.microsoft.com/addons/detail/socialfocus-hide-distrac/dkkbdagpdnmdakbbchbicnfcoifbdlfc",
+    "https://apps.apple.com/us/app",
+  firefox: "https://addons.mozilla.org/en-US/fir/",
+  edge: "https://microsoftedge.microsoft.com/addonsfc",
   chrome:
-    "https://chromewebstore.google.com/detail/socialfocus-hide-distract/abocjojdmemdpiffeadpdnicnlhcndcg",
+    "https://chromewebstore.google.com/detai",
 };

@@ -1,0 +1,5 @@
+puretube.zip
+*.zip
+*.xpi
+node_modules/
+/GUIDE

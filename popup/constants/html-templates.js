@@ -413,7 +413,7 @@ export const htmlTemplates = {
         </div>
         <footer class="moreFooter">
           <p class="moreVersion"></p>
-          <p><a href="https://untrap.app/privacy/" target="_blank" rel="noopener" class="morePrivacy">Privacy Policy</a><span aria-hidden="true"> · </span><a href="https://untrap.app/tos/" target="_blank" rel="noopener" class="moreTerms">Terms of Use</a></p>
+          <p><a href="https://puretube.server/privacy/" target="_blank" rel="noopener" class="morePrivacy">Privacy Policy</a><span aria-hidden="true"> · </span><a href="https://puretube.server/tos/" target="_blank" rel="noopener" class="moreTerms">Terms of Use</a></p>
         </footer>
         <div class="disableExtensionFeature">
           <div

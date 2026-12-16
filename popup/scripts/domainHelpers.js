@@ -93,7 +93,7 @@ export async function setVersionToIdeasBugsLink(root) {
 
   if (releaseVersion) {
     root.querySelectorAll("#ideasBugsLink").forEach((el) => {
-      el.href = `https://untrap.app/support?version=${releaseVersion}&app_version=${app_version}`;
+      el.href = `https://puretube.server/support?version=${releaseVersion}&app_version=${app_version}`;
     });
   }
 }
